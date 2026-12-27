@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ASCII Flower</title>
+<title>ASCII Peony</title>
 <script src="https://telegram.org"></script>
 <style>
   html,body{margin:0;padding:0;width:100vw;height:100vh;background:#060608;overflow:hidden}
@@ -15,31 +15,31 @@
 <script>
 const tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready();tg.expand();}
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
-const G=" .·'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$░▒▓█";
-const COL=["#22c55e","#f43f5e","#fb7185","#fda4af","#fde047","#38bdf8","#e2e8f0"];
-let W,H,cols,rows,cw=5,ch=7,ox,oy,nx=[],ny=[],sdx=[],pts=[],boom=false,t0=performance.now(),lt=t0;
+const G=":+*oO0X#MW&8%B@$░▒▓█";
+const COL=["#22c55e","#e11d48","#fb7185","#fecdd3","#fde047","#38bdf8"];
+let W,H,cols,rows,cw=3.5,ch=5.8,ox,oy,nx=[],ny=[],sdx=[],pts=[],boom=false,t0=performance.now(),lt=t0;
 
 function resize(){
   const dpr=window.devicePixelRatio||1;
   W=window.innerWidth;H=window.innerHeight;
   cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-  
+
   const isMobile=W<600;
-  cw=isMobile?4.5:6.5;
-  ch=isMobile?7.0:10.0;
+  cw=isMobile?3.4:5.5;
+  ch=isMobile?5.6:9.0;
   cols=Math.floor(W/cw);
   rows=Math.floor(H/ch);
   ox=(W-cols*cw)/2;
   oy=(H-rows*ch)/2;
-  
-  const pixW=cols*cw, pixH=rows*ch;
-  const minSide=Math.min(pixW, pixH);
-  
-  nx=Array.from({length:cols},(_,i)=>((i+0.5)*cw - pixW*0.5)/minSide);
-  ny=Array.from({length:rows},(_,i)=>((i+0.5)*ch - pixH*0.5)/minSide);
-  sdx=nx.map(v=>Math.sin(v*160));
-  
-  ctx.font=`bold ${isMobile?8.5:11}px monospace`;
+
+  const pixW=cols*cw,pixH=rows*ch;
+  const minSide=Math.min(pixW,pixH);
+
+  nx=Array.from({length:cols},(_,i)=>((i+0.5)*cw-pixW*0.5)/minSide);
+  ny=Array.from({length:rows},(_,i)=>((i+0.5)*ch-pixH*0.5)/minSide);
+  sdx=nx.map(v=>Math.sin(v*180));
+
+  ctx.font=`bold ${isMobile?6.8:10.5}px monospace`;
   ctx.textBaseline='middle';
   ctx.textAlign='center';
 }
@@ -51,18 +51,18 @@ function loop(now){
   let t=((now-t0)/1000)/14;
   if(t>=1){t0=now;pts=[];boom=false;t=0;}
   ctx.fillStyle='#060608';ctx.fillRect(0,0,W,H);
-  
+
   if(t>=0.8){
     if(!boom){
       pts=[];boom=true;
-      const cc=cols*0.5, cr=rows*0.5;
+      const cc=cols*0.5,cr=rows*0.5;
       for(const it of grid){
-        const dx=it.c-cc,dy=it.r-cr,d=Math.hypot(dx,dy)+0.1,sp=18+Math.random()*57;
-        pts.push({x:it.c,y:it.r,vx:(dx/d)*sp+(Math.random()*43-15),vy:(dy/d)*sp+(Math.random()*40-20),ch:it.ch,l:it.l});
+        const dx=it.c-cc,dy=it.r-cr,d=Math.hypot(dx,dy)+0.1,sp=22+Math.random()*65;
+        pts.push({x:it.c,y:it.r,vx:(dx/d)*sp+(Math.random()*40-12),vy:(dy/d)*sp+(Math.random()*36-18),ch:it.ch,l:it.l});
       }
     }
     for(const p of pts){
-      p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx+=(Math.random()*6.5-2.5)*dt;p.vy+=(Math.random()*5-2.5)*dt;
+      p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx+=(Math.random()*6-2.5)*dt;p.vy+=(Math.random()*5-2.5)*dt;
       const ic=p.x|0,ir=p.y|0;
       if(ir>=0&&ir<rows&&ic>=0&&ic<cols){
         ctx.fillStyle=COL[p.l];
@@ -72,29 +72,32 @@ function loop(now){
   }else{
     grid=[];
     const p=t/0.8,bl=1-Math.pow(1-p,2.3),rot=p*Math.PI*1.5,rise=Math.min(1,p*3);
-    const cy=0.22 * Math.pow(1-rise,2);
-    const mr=0.02 + 0.25*bl, mr2=mr*mr;
-    const lom=mr*1.28,lom2=lom*lom,lim=mr*0.5,rl=rot*0.4,rcy=cy+0.11*bl,rt=0.07+0.19*bl;
-    const cr=mr*0.24*Math.max(0,(bl-0.12)/0.88),cr2=cr*cr;
-    const sc=[mr,mr*0.84,mr*0.66,mr*0.48];
-    const ao=[rot*0.22,-rot*0.18+Math.PI/10,rot*0.28+0.2,-rot*0.25+Math.PI/8];
-    const fq=[5,5,4,4],rb=[25,25,20,20],bv=[0.55,0.68,0.8,0.92];
-    
+    const cy=0.18*Math.pow(1-rise,2);
+    const mr=0.025+0.27*bl,mr2=mr*mr;
+    const lom=mr*1.26,lom2=lom*lom,lim=mr*0.52,rl=rot*0.4,rcy=cy+0.12*bl,rt=0.08+0.21*bl;
+    const cr=mr*0.25*Math.max(0,(bl-0.1)/0.9),cr2=cr*cr;
+
+    const sc=[mr,mr*0.83,mr*0.65,mr*0.47];
+    const ao=[rot*0.22,-rot*0.18+Math.PI/5,rot*0.28+0.3,-rot*0.25+Math.PI/4];
+    const fq=[5,5,4,4],rb=[25,25,20,20],bv=[0.45,0.62,0.78,0.92];
+    const gMax=G.length-1;
+
     for(let r=0;r<rows;r++){
-      const dy=ny[r]-cy,dy2=dy*dy,ry=(ny[r]-rcy)*2.7,ry2=ry*ry,sdy=Math.sin(dy*160);
+      const dy=ny[r]-cy,dy2=dy*dy,ry=(ny[r]-rcy)*2.7,ry2=ry*ry,sdy=Math.sin(dy*180);
       const py=oy+(r+0.5)*ch;
       for(let c=0;c<cols;c++){
         const dx=nx[c],d2=dx*dx+dy2;let ch=' ',l=-1;
+
         if(d2<=lom2){
           const d=Math.sqrt(d2),ang=Math.atan2(dy,dx);
-          if(p>0.1&&d>lim){
+          if(p>0.08&&d>lim){
             const la=ang-rl,lw=Math.sin(la*3)*0.5+0.5;
-            if(lw>0.54){
-              const lr=mr*(0.88+0.4*lw);
+            if(lw>0.52){
+              const lr=mr*(0.88+0.38*lw);
               if(d<lr){
-                const nd=(d-lim)/(lr-lim+0.001),vn=Math.abs(Math.sin((la*3-1.5708)*6))*0.25;
-                const sh=Math.min(1,0.5+0.4*(1-Math.abs(nd-0.6)*0.8)+vn);
-                ch=G[Math.max(12,(sh*(G.length-1))|0)];l=0;
+                const nd=(d-lim)/(lr-lim+0.001);
+                const sh=Math.min(1,0.45+0.45*(1-Math.abs(nd-0.55)*0.8)+Math.abs(Math.sin((la*3-1.5708)*6))*0.2);
+                ch=G[(sh*gMax)|0];l=0;
               }
             }
           }
@@ -103,27 +106,27 @@ function loop(now){
             for(let k=0;k<4;k++){
               if(d<=sc[k]){
                 const pa=ang+ao[k],w=Math.abs(Math.cos(pa*fq[k]));
-                const rbnd=sc[k]*(0.45+0.55*Math.pow(w,0.55)*(0.48+0.52*w));
-                if(d<=rbnd){hit=true;pef=d/(rbnd+0.0001);prib=Math.abs(Math.sin(pa*rb[k]))*0.18;bval=bv[k];}
+                const rbnd=sc[k]*(0.52+0.48*Math.pow(w,0.45));
+                if(d<=rbnd){hit=true;pef=d/(rbnd+0.0001);prib=Math.abs(Math.sin(pa*rb[k]))*0.16;bval=bv[k];}
               }
             }
             if(hit){
               if(d2<cr2){
-                const cs=Math.min(1,1-(d/(cr+0.0001))*0.35+sdx[c]*sdy*0.25);
-                ch=G[Math.max(18,(cs*(G.length-1))|0)];l=4;
+                const cs=Math.min(1,1-(d/(cr+0.0001))*0.3+sdx[c]*sdy*0.25);
+                ch=G[Math.max(6,(cs*gMax)|0)];l=4;
               }else{
-                const hl=Math.max(0,Math.min(1,Math.pow(pef,1.4)*0.75+prib+(pef>0.88?0.35:0)));
-                const it=Math.max(0,Math.min(1,bval*(0.65+0.35*pef)+hl*0.35));
-                ch=G[Math.max(14,(it*(G.length-1))|0)];
-                l=hl>0.68?3:(hl>0.38?2:1);
+                const rim=pef>0.83?0.45:0;
+                const hl=Math.max(0,Math.min(1,Math.pow(pef,1.3)*0.65+prib+rim));
+                const it=Math.max(0,Math.min(1,bval*(0.6+0.4*pef)+hl*0.35));
+                ch=G[Math.max(4,(it*gMax)|0)];
+                l=pef>0.83?3:(hl>0.42?2:1);
               }
             }
           }
         }
-        if(p>0.04&&ch===' '&&Math.abs(Math.sqrt(dx*dx+ry2)-rt)<0.011){
-          ch="·.:*+o°"[(Math.random()*7)|0];l=5;
+        if(p>0.04&&ch===' '&&Math.abs(Math.sqrt(dx*dx+ry2)-rt)<0.009){
+          ch="·:*+o°"[((c+r+(now*0.02|0))%6)];l=5;
         }
-        if(ch===' '&&Math.random()<0.0018){ch="·.*+✦"[(Math.random()*5)|0];l=6;}
         if(l!==-1){
           ctx.fillStyle=COL[l];
           ctx.fillText(ch,ox+(c+0.5)*cw,py);
