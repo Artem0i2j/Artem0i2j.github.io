@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ASCII Animation</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    body {
+      margin: 0;
+      background-color: #000;
+      color: #ff69b4;
+      font-family: monospace;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    pre {
+      font-size: 8px;
+      line-height: 8px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <pre id="screen"></pre>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand(); // Разворачивает мини-приложение на весь экран
+
+    const screen = document.getElementById('screen');
+    let frame = 0;
+
+    // Пример цикла отрисовки 60 FPS (сюда переносится математика вашего цветка)
+    function render() {
+      let output = '';
+      for (let y = 0; y < 40; y++) {
+        for (let x = 0; x < 60; x++) {
+          const val = Math.sin(x * 0.1 + frame * 0.05) + Math.cos(y * 0.1 + frame * 0.05);
+          output += val > 0 ? '*' : ' ';
+        }
+        output += '\n';
+      }
+      screen.textContent = output;
+      frame++;
+      requestAnimationFrame(render);
+    }
+    render();
+  </script>
+</body>
+</html>
